@@ -17,7 +17,7 @@ Today I Learned
 7. 사용자 인증 정보 만들기
    1. API KEY 생성
 
-## Google Auth
+## Google OAuth
 
 1. Google Cloud Platform
 2. 콘솔로 이동
@@ -27,9 +27,8 @@ Today I Learned
    1. 애플리케이션 유형 선택
    2. 이름 작성
    3. 승인된 자바스크립트 원본 uri 주소 추가 (http://localhost:5173)
-   4. 만들기
-6. react-oauth/google 설치
-   1. https://github.com/MomenSherif/react-oauth
+   4. 승인된 리다이렉트 uri 주소 추가 (http://localhost:5173/redirect)
+   5. 만들기
 
 ## dotenv
 
@@ -38,3 +37,27 @@ api key 등 숨겨야할 값들을 위한 dotenv
 - vite는 dotenv 라이브러리가 필요하지 않다.
 - prefix로 `VITE_`를 추가해야 한다.
 - https://vitejs-kr.github.io/guide/env-and-mode.html
+
+# 20230422
+
+## dotenv
+
+dotenv 설정 후 환경변수 값들을 불러올 때 자동완성이 안되는 것이 왜그럴까하는 의문에 찾아보다가 `tsconfig.json` 에 `src/.env.d.ts` 를 추가하여 해결했다. 근데 뭔가 찝찝하다.
+
+공식문서상에서는 `src/.env.d.ts` 에 인터페이스만 설정하면 되는 것 처럼 나와있는데 안된다 ..
+
+이유가 뭘까 ?
+
+결국 내 실수 였다. `src/.env.d.ts` 가 아닌 `src/env.d.ts` 이다.
+멍청이 ..
+
+## Google OAuth
+
+OAuth2.0 단계
+
+1. Google Server에 Request Token 요청
+2. user 로그인 및 동의
+3. Google Server에서 Token 응답
+4. Validate Token 전송
+5. Validation 응답
+6. Token을 사용한 Google API Call
