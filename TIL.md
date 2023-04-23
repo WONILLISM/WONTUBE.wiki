@@ -61,3 +61,13 @@ OAuth2.0 단계
 4. Validate Token 전송
 5. Validation 응답
 6. Token을 사용한 Google API Call
+
+# 20230423
+
+## bug
+
+google 로그인 후 access token parsing 과정에서 타입 에러가 발생했다.
+
+url 객체에서 받아온 hash 값의 타입을 알 수 없어서 나는 것 같았다.
+
+<img width="1096" alt="image" src="https://user-images.githubusercontent.com/47653005/233828570-815916dc-7b09-4b13-9610-c0f799de06a6.png">
