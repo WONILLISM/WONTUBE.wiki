@@ -71,3 +71,29 @@ google 로그인 후 access token parsing 과정에서 타입 에러가 발생�
 url 객체에서 받아온 hash 값의 타입을 알 수 없어서 나는 것 같았다.
 
 <img width="1096" alt="image" src="https://user-images.githubusercontent.com/47653005/233828570-815916dc-7b09-4b13-9610-c0f799de06a6.png">
+
+```js
+import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+
+const GoogleOAuth = () => {
+  const navigate = useNavigate();
+
+  const getAccessToken = () => {
+    const url = new URL(window.location.href);
+    const hash = url.hash;
+
+    const accessToken = hash.split("=")[1].split("&")[0];
+    localStorage.setItem("access-token", accessToken);
+  };
+
+  useEffect(() => {
+    getAccessToken();
+    navigate("/dashboard");
+  }, []);
+  return <></>;
+};
+
+export default GoogleOAuth;
+
+```
