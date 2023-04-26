@@ -97,3 +97,18 @@ const GoogleOAuth = () => {
 export default GoogleOAuth;
 
 ```
+
+마냥 타입에러라기엔 조금 이상해서 디버그를 돌려봤다.  
+<img width="1289" alt="image" src="https://user-images.githubusercontent.com/47653005/234492062-dec98e86-c93e-4b61-bc24-e0a87ca76307.png">
+  
+막상 디버깅을 하니 값이 잘 들어가있다.  
+한 함수 씩 디버깅을 진행해보니 에러가 나는 시점은 useEffect에 있는 함수들이 두 번씩 실행되었다.  
+  
+<img width="1324" alt="image" src="https://user-images.githubusercontent.com/47653005/234492661-04f0d02b-a26d-4bdf-8807-f8ac239a3865.png">
+
+두번째 getAccessToken 함수가 실행되면서 주소는 이미 navigate에 의해서 dashboard로 이동된 url을 파싱해와서 hash값, 자체가 없었던 것이다.
+
+리액트를 공부하면서 알고는 있던 내용이었지만, 그냥 콘솔에 두 번 뜨는구나 정도로만 생각하고있었는데, 이런식으로 에러에 부딪힐줄이야 ..  
+분명 예전에도 몇 번씩 겪었긴 했을텐데 다른 방식으로 처리를 하던지 해서 에러를 억지로 막았던것같다.  
+
+
