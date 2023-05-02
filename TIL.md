@@ -135,6 +135,11 @@ google oauth 는 기본적으로 제공하는 정보가 간단한 프로필 정�
 지인을 통해서 물어봤을땐 params는 post 요청시 사용하고 get할 때는 잘 안쓴다. 제대로 받아와지지 않는경우가 많다는 말을 들었다.  
 더 이상의 질문은 하지 않았지만 좀 이상하지 않은가 ... 왜지?  
 
+뭔가 좀 이상해서 공식문서를 통해 확인해봤다.  
+[Axios 요청 config](https://axios-http.com/kr/docs/req_config)  
+자세한 설명은 나와있지 않았지만, 요청시 `paramsSerialize` 함수를 사용하라는 글이 보였다.  
+
+
 
 
 
